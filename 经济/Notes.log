@@ -1,10 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.9.24)  16 NOV 2026 23:08
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.9.24)  28 NOV 2026 19:37
 entering extended mode
  restricted \write18 enabled.
- file:line:error style messages enabled.
  %&-line parsing enabled.
-**d:/Git_Projects/Notes/经济/Notes.tex
-(d:/Git_Projects/Notes/经济/Notes.tex
+**./Notes.tex
+(Notes.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (D:\Programs\MikTex\tex/latex/elegantnote\elegantnote.cls
@@ -1709,114 +1708,105 @@ Package pgfplots notification 'compat/show suggested version=true': you might b
 enefit from \pgfplotsset{compat=1.18} (current compat level: 1.17).
 
 LaTeX Font Info:    Font shape `TU/texgyretermes(0)/m/n' will be
-(Font)              scaled to size 24.88pt on input line 13.
+(Font)              scaled to size 20.74pt on input line 20.
 LaTeX Font Info:    Font shape `TU/texgyretermes(0)/b/n' will be
-(Font)              scaled to size 24.88pt on input line 13.
+(Font)              scaled to size 20.74pt on input line 20.
 LaTeX Font Info:    Font shape `TU/texgyretermes(0)/m/n' will be
-(Font)              scaled to size 17.28pt on input line 13.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 13.
+(Font)              scaled to size 17.28pt on input line 22.
+LaTeX Font Info:    Font shape `TU/texgyretermes(0)/b/n' will be
+(Font)              scaled to size 17.28pt on input line 22.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 25.
 
 (D:\Programs\MikTex\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 13.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 25.
 
 
 (D:\Programs\MikTex\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Font shape `TU/texgyretermes(0)/m/n' will be
-(Font)              scaled to size 20.74pt on input line 15.
 LaTeX Font Info:    Font shape `TU/texgyretermes(0)/b/n' will be
-(Font)              scaled to size 20.74pt on input line 15.
-LaTeX Font Info:    Font shape `TU/texgyretermes(0)/b/n' will be
-(Font)              scaled to size 17.28pt on input line 16.
+(Font)              scaled to size 14.4pt on input line 40.
  [1
 
-] [2] [3]
+] [2] [3] [4]
 LaTeX Font Info:    Font shape `TU/texgyretermes(0)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 69.
- [4]
-Underfull \hbox (badness 10000) in paragraph at lines 94--97
-
- []
-
-LaTeX Font Info:    Font shape `TU/texgyretermes(0)/b/n' will be
-(Font)              scaled to size 14.4pt on input line 98.
-[5] [6] [7]
-Underfull \hbox (badness 10000) in paragraph at lines 203--207
-
- []
-
-[8]
-Underfull \hbox (badness 10000) in paragraph at lines 212--215
-
- []
-
-[9]
-Missing character: There is no 时 in font cmr12!
-[10]
+(Font)              scaled to size 7.0pt on input line 136.
+ [5] [6]
+[7] [8] [9] [10] [11] [12] [13]
 File: fig/三条产量曲线.png Graphic file (type bmp)
 <fig/三条产量曲线.png>
- [11] [12]
-Missing character: There is no ✅ in font [texgyretermes-regular.otf]/OT:script=
-latn;language=dflt;mapping=tex-text;!
-[13] [14]
-Missing character: There is no 、 in font cmr12!
-[15]
-Missing character: There is no 、 in font cmr12!
-Missing character: There is no 、 in font cmr12!
-[16]
-Missing character: There is no ， in font cmr12!
-[17]
+ [14] [15] [16] [17] [18] [19] [20]
 File: fig/成本曲线.png Graphic file (type bmp)
 <fig/成本曲线.png>
- [18] [19] [20]
+ [21]
+[22] [23]
 File: fig/MC斜率大于0.png Graphic file (type bmp)
 <fig/MC斜率大于0.png>
- [21]
+ [24]
 File: fig/比较总盈亏.png Graphic file (type bmp)
 <fig/比较总盈亏.png>
- [22] [23] [24] [25]
+ [25] [26] [27] [28] [29]
 File: fig/垄断企业面临的需求曲线和收益曲线.png Graphic file (type bmp)
 <fig/垄断企业面临的需求曲线和收益曲线.png>
- [26] [27]
+ [30] [31]
 File: fig/垄断企业的短期利润最大化.png Graphic file (type bmp)
 <fig/垄断企业的短期利润最大化.png>
- [28] [29] [30] [31]
-[32]
-Underfull \hbox (badness 10000) in paragraph at lines 603--605
+ [32] [33] [34] [35] [36]
+[37] [38] [39]
+Missing character: There is no ✅ in font [texgyretermes-regular.otf]/OT:script=
+latn;language=dflt;mapping=tex-text;!
+[40] [41]
+Underfull \hbox (badness 10000) in paragraph at lines 1117--1118
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 605--608
+Underfull \hbox (badness 10000) in paragraph at lines 1118--1121
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 609--611
+Underfull \hbox (badness 10000) in paragraph at lines 1121--1123
 
  []
 
-[33] [34] [35] [36] (Notes.aux)
+
+Underfull \hbox (badness 10000) in paragraph at lines 1123--1128
+
+ []
+
+[42]
+Underfull \hbox (badness 10000) in paragraph at lines 1129--1131
+
+ []
+
+[43] [44] (Notes.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026/08/21>
  ***********
-Package rerunfilecheck Info: File `Notes.out' has not changed.
-(rerunfilecheck)             Checksum: 7FF6026BAAEB976764DD32111317A508;3674.
+
+
+Package rerunfilecheck Warning: File `Notes.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `Notes.out':
+(rerunfilecheck)             Before: 811991540DC9A23C52C6BF4954D9D473;4093
+(rerunfilecheck)             After:  A8B38C4C0C732B30E851A25061F76210;4363.
 Package logreq Info: Writing requests to 'Notes.run.xml'.
 \openout1 = `Notes.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 48704 strings out of 402987
- 1144041 string characters out of 5453906
- 2129766 words of memory out of 5000000
- 76724 multiletter control sequences out of 15000+600000
- 637976 words of font info for 118 fonts, out of 8000000 for 9000
+ 48748 strings out of 402987
+ 1147858 string characters out of 5453906
+ 2141766 words of memory out of 5000000
+ 76777 multiletter control sequences out of 15000+600000
+ 635474 words of font info for 102 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 103i,12n,127p,747b,803s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 103i,12n,127p,724b,803s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Notes.pdf (36 pages).
+Output written on Notes.pdf (44 pages).

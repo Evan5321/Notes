@@ -10,428 +10,714 @@
 \pgfplotsset{compat=1.17}
 
 \begin{document}
-\maketitle
+% 标题与作者为空，暂不生成封面；填写 \title{} 与 \author{} 后可取消下一行注释
+% \maketitle
 
-\section{需求价格弹性}
-\subsection{需求价格点弹性}
-总公式：
-$$E_p = - \frac{\Delta Q / Q}{\Delta P / P} $$
-弧弹性公式：
-$$E_p = - \frac{\Delta Q / \bar{Q}}{\Delta P / \bar{P}} = - \frac{(Q_2 -Q_1)/(Q_2+Q_1)}{(P_2 -P_1)/(P_2+P_1)} $$
+% 统一正文排版：取消首行缩进，改用段间距区分段落
+% 必须放在 \begin{document} 之后，以覆盖模板在 \AfterEndPreamble 中设置的 2em 缩进
+\setlength{\parindent}{0pt}
+
+\section{弹性}
+
+\subsection{弹性的概念}
+
+弹性（Elasticity）衡量一个经济变量对另一个变量变化的敏感程度，定义为因变量变动的百分比与自变量变动的百分比之比：
+\[
+  E = \frac{\Delta Y / Y}{\Delta X / X}
+    = \frac{\Delta Y}{\Delta X} \cdot \frac{X}{Y}
+\]
+弹性是一个无量纲的纯数值，与计量单位无关，因此便于在不同商品、不同市场之间比较。
+
+根据弹性绝对值的大小，一般可分为五类：
+\begin{itemize}
+  \item $|E| > 1$：富有弹性（弹性充足），因变量对自变量变化很敏感；
+  \item $|E| = 1$：单位弹性，两者变动幅度相同；
+  \item $|E| < 1$：缺乏弹性（弹性不足），因变量变化不敏感；
+  \item $|E| = 0$：完全无弹性，无论自变量如何变化，因变量都不变；
+  \item $|E| = \infty$：完全弹性（无限弹性），自变量的微小变化即引起因变量的无穷大变化。
+\end{itemize}
+
+\textbf{点弹性与弧弹性。}
+\begin{itemize}
+  \item 点弹性：自变量变动极其微小（$\Delta X \to 0$）时，某一点处的弹性，用导数计算，$E = \frac{dY}{dX}\cdot\frac{X}{Y}$；
+  \item 弧弹性：自变量变动幅度较大时，计算两点之间的平均弹性，用两变量的平均值（中点法）作分母，避免起点不同导致结果不同。
+\end{itemize}
+
+经济学中最常用的弹性有：需求价格弹性、需求收入弹性、需求交叉弹性（供给弹性另论）。
+
+\subsection{需求价格弹性}
+
+需求价格弹性（Price Elasticity of Demand，$E_p$ 或 $E_d$）衡量需求量对价格变动的反应程度。由于价格与需求量通常反向变动，公式前加负号，使弹性为正值，便于比较。
+
+\textbf{点弹性：}
+\[
+  E_p = -\frac{\Delta Q / Q}{\Delta P / P}
+      = -\frac{dQ}{dP} \cdot \frac{P}{Q}
+\]
+
+\textbf{弧弹性（中点法）：}
+\[
+  E_p = -\frac{\Delta Q / \bar{Q}}{\Delta P / \bar{P}}
+       = -\frac{(Q_2 - Q_1)/(Q_2 + Q_1)}{(P_2 - P_1)/(P_2 + P_1)}
+\]
+
+\textbf{分类与对应商品：}
+\begin{itemize}
+  \item $E_p > 1$ 富有弹性：奢侈品、高档耐用品、有大量替代品的商品（如手机、旅游、珠宝）。需求量变动幅度大于价格变动幅度，需求曲线较平缓；
+  \item $E_p = 1$ 单位弹性：需求量与价格同比例变动，需求曲线为双曲线；
+  \item $E_p < 1$ 缺乏弹性：生活必需品（如粮食、食盐、药品、自来水）。价格大幅变动，需求量只小幅变动，需求曲线较陡峭；
+  \item $E_p = 0$ 完全无弹性：需求曲线垂直于横轴（如救命药、特定纪念品）；
+  \item $E_p = \infty$ 完全弹性：需求曲线水平（如完全竞争市场中单个厂商面对的需求曲线）。
+\end{itemize}
+
+\textbf{与总收益（销售收入）的关系：}$TR = P \cdot Q$。
+\begin{itemize}
+  \item 富有弹性（$E_p > 1$）：降价使总收益增加，提价使总收益减少（薄利多销）；
+  \item 缺乏弹性（$E_p < 1$）：提价使总收益增加，降价使总收益减少（如农产品丰收反而收入下降，即``谷贱伤农''）；
+  \item 单位弹性（$E_p = 1$）：总收益不随价格变动而变化，此时总收益达到最大。
+\end{itemize}
+
+\textbf{影响因素：}替代品的多少（替代品越多越富有弹性）、商品必需程度（越必需越缺乏弹性）、支出占收入的比重（占比越大越富有弹性）、时间长短（长期弹性大于短期弹性）、用途的广泛性。
+
+\subsection{需求收入弹性}
+
+需求收入弹性（Income Elasticity of Demand，$E_I$ 或 $E_M$）衡量需求量对消费者收入变动的反应程度。
+
+\textbf{点弹性：}
+\[
+  E_I = \frac{\Delta Q / Q}{\Delta I / I}
+      = \frac{dQ}{dI} \cdot \frac{I}{Q}
+\]
+
+\textbf{弧弹性：}
+\[
+  E_I = \frac{(Q_2 - Q_1)/(Q_2 + Q_1)}{(I_2 - I_1)/(I_2 + I_1)}
+\]
+
+\textbf{分类与对应商品：}
+\begin{itemize}
+  \item $E_I > 1$：奢侈品（高档品），需求量增长快于收入增长，如旅游、汽车、名牌服饰；
+  \item $0 < E_I < 1$：必需品，需求量随收入增加但增幅较小，如粮食、食盐、普通衣物；
+  \item $E_I < 0$：劣等品（低档品），收入增加反而减少购买，如廉价方便面、二手衣物；
+  \item $E_I = 0$：收入无关品，需求量不随收入变化。
+\end{itemize}
+
+\textbf{恩格尔定律：}食品支出的收入弹性小于 1，因此随着收入提高，食品支出占总收入的比重（恩格尔系数）不断下降，可用以衡量富裕程度。
+
+\subsection{需求交叉弹性}
+
+需求交叉弹性（Cross Price Elasticity of Demand，$E_{XY}$）衡量商品 $X$ 的需求量对商品 $Y$ 价格变动的反应程度。
+
+\textbf{点弹性：}
+\[
+  E_{XY} = \frac{\Delta Q_X / Q_X}{\Delta P_Y / P_Y}
+         = \frac{dQ_X}{dP_Y} \cdot \frac{P_Y}{Q_X}
+\]
+
+\textbf{弧弹性：}
+\[
+  E_{XY} = \frac{(Q_{X2} - Q_{X1})/(Q_{X2} + Q_{X1})}
+                {(P_{Y2} - P_{Y1})/(P_{Y2} + P_{Y1})}
+\]
+
+\textbf{分类与对应商品：}
+\begin{itemize}
+  \item $E_{XY} > 0$：替代品，$Y$ 涨价则 $X$ 需求增加，如可口可乐与百事可乐、猪肉与牛肉；
+  \item $E_{XY} < 0$：互补品，$Y$ 涨价则 $X$ 需求减少，如汽车与汽油、打印机与墨盒；
+  \item $E_{XY} = 0$：独立品（无关品），如食盐与手机。
+\end{itemize}
+
+交叉弹性绝对值越大，替代或互补关系越强。该指标也常用于界定行业范围与反垄断分析：交叉弹性高说明属于同一市场。
+
 \section{【二级结论】消费者均衡公式推导}
 
-$$\begin{cases}
-    P_x \cdot x + P_y \cdot y = I \,\, (I=Income)\\
-    U(x,y) = x^{\alpha} \cdot y^{\beta}
-\end{cases} $$
+\[
+\begin{cases}
+  P_x \cdot x + P_y \cdot y = I \quad (I = \text{Income}) \\
+  U(x,y) = x^{\alpha} \cdot y^{\beta}
+\end{cases}
+\]
 
-$$ \frac{MU_x}{MU_y} = \frac{P_x}{P_y} (1)$$
-$$P_x \cdot x + P_y \cdot y = I (2)$$
+\[
+  \frac{MU_x}{MU_y} = \frac{P_x}{P_y} \tag{1}
+\]
+\[
+  P_x \cdot x + P_y \cdot y = I \tag{2}
+\]
 
-$$ MU_x = \frac{\partial U(x,y)}{\partial x} = \alpha x^{\alpha - 1}y^{\beta} $$
-$$ MU_y = \frac{\partial U(x,y)}{\partial y} = \beta x^{\alpha}y^{\beta - 1} $$
+\[
+  MU_x = \frac{\partial U(x,y)}{\partial x} = \alpha x^{\alpha - 1} y^{\beta}
+\]
+\[
+  MU_y = \frac{\partial U(x,y)}{\partial y} = \beta x^{\alpha} y^{\beta - 1}
+\]
 
-$$\Rightarrow \frac{MU_x}{MU_y} =  \frac{\alpha x^{\alpha-1} y^{\beta}}{\beta x^{\alpha}y^{\beta - 1}} = \frac{\alpha y}{\beta x} $$
-
-$$\Rightarrow \frac{\alpha y}{\beta x} = \frac{P_x}{P_y} $$
-
-$$\Rightarrow P_x \cdot x = P_y \cdot y \cdot \frac{\alpha}{\beta} $$
-
-$$\Rightarrow \frac{\alpha}{\beta}P_y\cdot y + P_y \cdot y = I $$
-
-$$\Rightarrow (1+\frac{\alpha}{\beta})P_y\cdot y  = I $$
-
-$$\Rightarrow y= \frac{I}{P_y} \cdot \frac{\beta}{\alpha+\beta}$$
+\begin{align*}
+  & \Rightarrow \frac{MU_x}{MU_y}
+       = \frac{\alpha x^{\alpha - 1} y^{\beta}}{\beta x^{\alpha} y^{\beta - 1}}
+       = \frac{\alpha y}{\beta x} \\
+  & \Rightarrow \frac{\alpha y}{\beta x}
+       = \frac{P_x}{P_y} \\
+  & \Rightarrow P_x \cdot x
+       = P_y \cdot y \cdot \frac{\alpha}{\beta} \\
+  & \Rightarrow \frac{\alpha}{\beta} P_y \cdot y + P_y \cdot y
+       = I \\
+  & \Rightarrow \left(1 + \frac{\alpha}{\beta}\right) P_y \cdot y
+       = I \\
+  & \Rightarrow y
+       = \frac{I}{P_y} \cdot \frac{\beta}{\alpha + \beta}
+\end{align*}
 
 同理：
 
-$$\Rightarrow (1+\frac{\beta}{\alpha})P_x\cdot x  = I $$
-
-$$\Rightarrow x= \frac{I}{P_x} \cdot \frac{\alpha}{\alpha+\beta}$$
-
-
-
+\begin{align*}
+  & \Rightarrow \left(1 + \frac{\beta}{\alpha}\right) P_x \cdot x = I \\
+  & \Rightarrow x = \frac{I}{P_x} \cdot \frac{\alpha}{\alpha + \beta}
+\end{align*}
 
 \subsection{Example 1}
 
-Given utility function $U = X^{0.5}Y^{0.5}$, income $I = 80$ and $P_x = 2$, $P_y =4$.
+Given utility function $U = X^{0.5} Y^{0.5}$, income $I = 80$ and $P_x = 2$, $P_y = 4$.
 
 Question 1: What is the maximum utility quantity of goods $X$ and $Y$?
 
-
 Question 2: What is the maximum utility $U$?
 
+Answer (Version 1):
+\[
+  U = X^{0.5} Y^{0.5}
+\]
+\[
+  MU_x = \frac{\partial U(x,y)}{\partial x} = 0.5 X^{-0.5} Y^{0.5}
+\]
+\[
+  MU_y = \frac{\partial U(x,y)}{\partial y} = 0.5 X^{0.5} Y^{-0.5}
+\]
+\[
+  \text{Condition:}\quad \frac{MU_x}{P_x} = \frac{MU_y}{P_y}
+  \Rightarrow \frac{Y}{2} = \frac{X}{4}
+\]
+\[
+  \text{Budget:}\quad P_x \cdot x + P_y \cdot y = I
+\]
+\[
+  2X + 4Y = 80
+\]
+\[
+  \Rightarrow 2X + 4 \cdot \frac{1}{2} X = 80
+\]
+\[
+  \Rightarrow X = 20,\quad Y = 10
+\]
+\[
+  U_{\max} = \sqrt{20 \times 10} = \sqrt{200} = 10\sqrt{2}
+\]
 
-Answer(Version 1):
-$$U = X^{0.5}Y^{0.5}$$
-$$MU_x = \frac{\partial U(x,y)}{\partial x} = 0.5X^{-0.5}Y^{0.5}$$
-$$MU_y = \frac{\partial U(x,y)}{\partial y} = 0.5X^{0.5}Y^{-0.5}$$
-$$\text{Condition: } \frac{MU_x}{P_x} = \frac{MU_y}{P_y} \Rightarrow \frac{Y}{2} = \frac{X}{4}$$
-$$ \text{Budget:} P_x \cdot x + P_y \cdot y = I$$
-$$ 2X+4Y=80$$
-$$\Rightarrow 2X + 4 \cdot \frac{1}{2} X =80$$
-$$ \Rightarrow X=20 \,\, Y=10$$
-$$U_{max} = \sqrt{20\times10} = \sqrt{200} = 10\sqrt{2}$$
+Answer (Version 2):
 
+\[
+\begin{cases}
+  X = \frac{I}{P_x} \cdot \frac{\alpha}{\alpha + \beta} \\
+  Y = \frac{I}{P_y} \cdot \frac{\beta}{\alpha + \beta}
+\end{cases}
+\]
 
-Answer(Version 2):
+\[
+  X = \frac{80}{2} \cdot \frac{0.5}{0.5 + 0.5} = 20
+\]
+\[
+  Y = \frac{80}{4} \cdot \frac{0.5}{0.5 + 0.5} = 10
+\]
 
-
-$$\begin{cases}
-    X= \frac{I}{P_x} \cdot \frac{\alpha}{\alpha+\beta} \\
-    Y= \frac{I}{P_y} \cdot \frac{\beta}{\alpha+\beta}   
-\end{cases}$$
-
-$$X = \frac{80}{2} \cdot \frac{0.5}{0.5+0.5} = 20$$
-$$Y = \frac{80}{4} \cdot \frac{0.5}{0.5+0.5} = 10$$
-
-$$U_{max} = \sqrt{20\times10} = \sqrt{200} = 10\sqrt{2}$$
-
+\[
+  U_{\max} = \sqrt{20 \times 10} = \sqrt{200} = 10\sqrt{2}
+\]
 
 \section{最优消费组合类型题目}
 
 \subsection{柯布-道格拉斯函数 Cobb‑Douglas}
-形如$U = A X^{\alpha}Y^{\beta}, \alpha>0, \beta>0 $ \\
-边际效用:$MU_X = \alpha X^{\alpha-1} Y^{\beta}, MU_Y = \beta X^{\alpha}Y^{\beta -1}$ \\
-均衡条件:$\frac{MU_X}{MU_Y} = \frac{P_x}{P_y}$ 或者写为 $\frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}$\\
 
-\textbf{Example1:}
-消费者的效用函数为$U=X^{0.5}Y^{0.5}$，收入为120元，$P_X=3$，$P_Y=6$。最优消费组合是：
+形如 $U = A X^{\alpha} Y^{\beta}$，$\alpha > 0$，$\beta > 0$。\\
+边际效用：$MU_X = \alpha X^{\alpha - 1} Y^{\beta}$，$MU_Y = \beta X^{\alpha} Y^{\beta - 1}$。\\
+均衡条件：$\frac{MU_X}{MU_Y} = \frac{P_x}{P_y}$，或者写为 $\frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}$。
+
+\textbf{Example 1：}
+消费者的效用函数为 $U = X^{0.5} Y^{0.5}$，收入为 120 元，$P_X = 3$，$P_Y = 6$。最优消费组合是：
 
 \textbf{解：}
 
-$$
-U = X^{0.5}Y^{0.5}
-$$
+\[
+  U = X^{0.5} Y^{0.5}
+\]
 
-$$
-MU_X = \frac{\partial U}{\partial X} = 0.5 X^{-0.5}Y^{0.5},\qquad
-MU_Y = \frac{\partial U}{\partial Y} = 0.5 X^{0.5}Y^{-0.5}
-$$
+\[
+  MU_X = \frac{\partial U}{\partial X} = 0.5 X^{-0.5} Y^{0.5},\qquad
+  MU_Y = \frac{\partial U}{\partial Y} = 0.5 X^{0.5} Y^{-0.5}
+\]
 
 最优条件为
-$$
-\frac{MU_X}{MU_Y} = \frac{P_X}{P_Y}
-$$
+\[
+  \frac{MU_X}{MU_Y} = \frac{P_X}{P_Y}
+\]
 
 代入得
-$$
-\frac{0.5 X^{-0.5}Y^{0.5}}{0.5 X^{0.5}Y^{-0.5}} = \frac{Y}{X} = \frac{3}{6} = \frac12
-$$
+\[
+  \frac{0.5 X^{-0.5} Y^{0.5}}{0.5 X^{0.5} Y^{-0.5}}
+  = \frac{Y}{X} = \frac{3}{6} = \frac{1}{2}
+\]
 
 故
-$$
-X = 2Y
-$$
+\[
+  X = 2Y
+\]
 
 预算约束为
-$$
-P_X X + P_Y Y = I
-$$
-$$
-3X + 6Y = 120
-$$
+\[
+  P_X X + P_Y Y = I
+\]
+\[
+  3X + 6Y = 120
+\]
 
-把 $X=2Y$ 代入：
-$$
-3(2Y)+6Y=120 \Rightarrow 12Y=120 \Rightarrow Y=10
-$$
-$$
-X=2Y=20
-$$
+把 $X = 2Y$ 代入：
+\[
+  3(2Y) + 6Y = 120 \Rightarrow 12Y = 120 \Rightarrow Y = 10
+\]
+\[
+  X = 2Y = 20
+\]
 
 因此最优消费组合为
-$$
-X^*=20,\qquad Y^*=10
-$$
+\[
+  X^* = 20,\qquad Y^* = 10
+\]
 
 验证：
-$$
-3\times 20 + 6\times 10 = 60+60 = 120
-$$
+\[
+  3 \times 20 + 6 \times 10 = 60 + 60 = 120
+\]
 
 故该组合刚好满足预算约束，且为最优消费组合。
 
-$$
-U_{\max}=20^{0.5}10^{0.5}=\sqrt{200}=10\sqrt{2}
-$$
+\[
+  U_{\max} = 20^{0.5} 10^{0.5} = \sqrt{200} = 10\sqrt{2}
+\]
 
-\subsection{完全替代品 Perfect Subsititutites}
-$ U =aX+bY, a>0,b>0$\\
-边际效用:$ MU_X = a, MU_Y = b$ \\
-边际替代率:$ MRS_{XY} = \frac{MU_X}{MU_Y} = \frac{a}{b}$ \\
-无差异曲线：直线\\
+\subsection{完全替代品 Perfect Substitutes}
+
+$U = aX + bY$，$a > 0$，$b > 0$。\\
+边际效用：$MU_X = a$，$MU_Y = b$。\\
+边际替代率：$MRS_{XY} = \frac{MU_X}{MU_Y} = \frac{a}{b}$。\\
+无差异曲线：直线。\\
 均衡规则：\\
-1. $\frac{MU_X}{P_X} > \frac{MU_Y}{P_Y}$:全部买$X$，$Y=0$.\\
-2. $\frac{MU_X}{P_X} < \frac{MU_Y}{P_Y}$:全部买$Y$，$X=0$.\\
-3. $\frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}$:任意组合都是最优的，$P_x \cdot x + P_y \cdot y = I$.\\
-\textbf{对于完全替代品不能直接用$\frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}$解方程，否则会出现无限多组解。}
+1. $\frac{MU_X}{P_X} > \frac{MU_Y}{P_Y}$：全部买 $X$，$Y = 0$。\\
+2. $\frac{MU_X}{P_X} < \frac{MU_Y}{P_Y}$：全部买 $Y$，$X = 0$。\\
+3. $\frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}$：任意组合都是最优的，$P_x \cdot x + P_y \cdot y = I$。
 
-\textbf{Example 1:}某消费者的效用函数为 $U=2X+Y$，收入为120元，$P_X=4$，$P_Y=3$。其最优消费组合是：\\
+\textbf{对于完全替代品不能直接用 $\frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}$ 解方程，否则会出现无限多组解。}
+
+\textbf{Example 1：}某消费者的效用函数为 $U = 2X + Y$，收入为 120 元，$P_X = 4$，$P_Y = 3$。其最优消费组合是：\\
 对于完全替代品，比较的是
-$$
-\frac{MU_X}{P_X} \quad \text{和} \quad \frac{MU_Y}{P_Y}
-$$
+\[
+  \frac{MU_X}{P_X} \quad \text{和} \quad \frac{MU_Y}{P_Y}
+\]
 
-$$
-MU_X = 2,\qquad MU_Y = 1
-$$
-$$
-\frac{MU_X}{P_X} = \frac{2}{4} = 0.5,\qquad \frac{MU_Y}{P_Y} = \frac{1}{3} \approx 0.3333
-$$
-$$
-\frac{MU_X}{P_X} > \frac{MU_Y}{P_Y}
-$$
-因此，每一元钱用于购买 $X$ 能带来更高的效用，所以消费者会把全部收入用于购买 $X$，即 $Y=0$。
+\[
+  MU_X = 2,\qquad MU_Y = 1
+\]
+\[
+  \frac{MU_X}{P_X} = \frac{2}{4} = 0.5,\qquad
+  \frac{MU_Y}{P_Y} = \frac{1}{3} \approx 0.3333
+\]
+\[
+  \frac{MU_X}{P_X} > \frac{MU_Y}{P_Y}
+\]
+因此，每一元钱用于购买 $X$ 能带来更高的效用，所以消费者会把全部收入用于购买 $X$，即 $Y = 0$。
 
 预算约束为
-$$
-P_X X + P_Y Y = 120
-$$
-$$
-4X + 3Y = 120
-$$
-当 $Y=0$ 时，
-$$
-4X = 120 \Rightarrow X = 30,\quad Y = 0
-$$
+\[
+  P_X X + P_Y Y = 120
+\]
+\[
+  4X + 3Y = 120
+\]
+当 $Y = 0$ 时，
+\[
+  4X = 120 \Rightarrow X = 30,\quad Y = 0
+\]
 
-所以最优消费组合为 $X^*=30,\ Y^*=0$。
-
+所以最优消费组合为 $X^* = 30,\ Y^* = 0$。
 
 \subsection{完全互补品（里昂惕夫）Leontief}
-$U = min\{aX, bY\}, a>0, b>0$ \\
-例子： $U = min\{2X,Y\}$:代表1单位的$Y$可以和2单位的$X$互补，形成1个单位的效用。\\
-无差异曲线：L型，拐角处效用最大\\
-均衡条件：$aX = bY$（即拐角处条件），并且满足预算约束 $P_x \cdot x + P_y \cdot y = I$（不能求导）。\\
 
-\textbf{Example1:}某消费者的效用函数为$U=min\{X,2Y\}$，收入为100元，$P_X=4$，$P_Y=2$。最优消费组合是：\\
-完全互补品的最优比例满足$X=2Y$。代入$4X+2Y=100$，得到$Y=10$、$X=20$。
+$U = \min\{aX, bY\}$，$a > 0$，$b > 0$。\\
+例子：$U = \min\{2X, Y\}$：代表 1 单位的 $Y$ 可以和 2 单位的 $X$ 互补，形成 1 个单位的效用。\\
+无差异曲线：L 型，拐角处效用最大。\\
+均衡条件：$aX = bY$（即拐角处条件），并且满足预算约束 $P_x \cdot x + P_y \cdot y = I$（不能求导）。
+
+\textbf{Example 1：}某消费者的效用函数为 $U = \min\{X, 2Y\}$，收入为 100 元，$P_X = 4$，$P_Y = 2$。最优消费组合是：\\
+完全互补品的最优比例满足 $X = 2Y$。代入 $4X + 2Y = 100$，得到 $Y = 10$、$X = 20$。
 
 \subsection{其他类型}
-1. 假设$U = 50X -0.5X^{2} +100Y - Y^{2}$,总收入$I=672$,$P_X=4$.求：\\
-（1）$Y$的需求函数；\\
-（2）如果$P_Y=8$，他将购买多少$X$；\\
 
-$$MU_X = \frac{\partial U(X,Y)}{\partial X} = 50 - X$$
-$$MU_Y = \frac{\partial U(X,Y)}{\partial Y} = 100 - 2Y$$
+1. 假设 $U = 50X - 0.5X^{2} + 100Y - Y^{2}$，总收入 $I = 672$，$P_X = 4$。求：\\
+（1）$Y$ 的需求函数；\\
+（2）如果 $P_Y = 8$，他将购买多少 $X$；
+
+\[
+  MU_X = \frac{\partial U(X,Y)}{\partial X} = 50 - X
+\]
+\[
+  MU_Y = \frac{\partial U(X,Y)}{\partial Y} = 100 - 2Y
+\]
 
 由消费者均衡的条件：
-$$\frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}$$
+\[
+  \frac{MU_X}{P_X} = \frac{MU_Y}{P_Y}
+\]
 代入得：
-$$\frac{50 - X}{4} = \frac{100 - 2Y}{P_Y}$$
+\[
+  \frac{50 - X}{4} = \frac{100 - 2Y}{P_Y}
+\]
 又有：
-$$P_X \cdot X + P_Y \cdot Y = I$$
+\[
+  P_X \cdot X + P_Y \cdot Y = I
+\]
 代入得：
-$$4X + P_Y \cdot Y = 672$$
+\[
+  4X + P_Y \cdot Y = 672
+\]
 联立：
-$$\begin{cases}
-    \frac{50 - X}{4} = \frac{100 - 2Y}{P_Y} \\
-    4X + P_Y \cdot Y = 672
-\end{cases}$$
+\[
+\begin{cases}
+  \frac{50 - X}{4} = \frac{100 - 2Y}{P_Y} \\
+  4X + P_Y \cdot Y = 672
+\end{cases}
+\]
 解得：
-$$Y = \frac{872}{P_Y + 8}$$
-所以，Y的需求函数为：
-$$ Q = \frac{872}{P_Y + 8}$$
+\[
+  Y = \frac{1600 + 472 P_Y}{P_Y^2 + 32}
+\]
+所以，$Y$ 的需求函数为：
+\[
+  Q = \frac{1600 + 472 P_Y}{P_Y^2 + 32}
+\]
 
-当$P_Y=8时$：
-$$Y = \frac{872}{8 + 8} = 54.5$$
-$$4X + 8 \times 54.5 = 672 \Rightarrow X = $$
+当 $P_Y = 8$ 时：
+\[
+  Y = \frac{1600 + 472 \times 8}{8^2 + 32}
+    = \frac{5376}{96} = 56
+\]
+\[
+  4X + 8 \times 56 = 672
+  \Rightarrow 4X = 224 \Rightarrow X = 56
+\]
 
 \section{生产知识点}
 
 \subsection{三条生产曲线的关系}
+
 \begin{center}
-    \includegraphics[width=0.6\textwidth]{fig/三条产量曲线.png}
+  \includegraphics[width=0.6\textwidth]{fig/三条产量曲线.png}
 \end{center}
 
 \textbf{三条产量曲线上点的关系}
 \begin{enumerate}
-    \item B 点（\(L_2\)）
-TP上切线斜率最大 → \(MP_L\)到达最高点\(B'\)
-此时边际产量达到峰值，TP 增速最快，是边际报酬递增的终点。
-    \item C 点（\(L_3\)）
-从原点出发的射线与 TP 相切，射线斜率 = AP 最大值
-对应下方\(C'\)：\(MP_L=AP_L\)，AP 曲线的最高点
-    \item \begin{quote}
-        \(L<L_3\)：\(MP>AP\)，AP 上升\\
-        \(L>L_3\)：\(MP<AP\)，AP 下降\\
-        核心结论：$MP$ 穿过 $AP$ 最高点。
+  \item B 点（\(L_2\)）\\
+    $TP$ 上切线斜率最大 $\rightarrow$ \(MP_L\) 到达最高点 \(B'\)\\
+    此时边际产量达到峰值，$TP$ 增速最快，是边际报酬递增的终点。
+  \item C 点（\(L_3\)）\\
+    从原点出发的射线与 $TP$ 相切，射线斜率 = $AP$ 最大值\\
+    对应下方 \(C'\)：\(MP_L = AP_L\)，$AP$ 曲线的最高点
+  \item
+    \begin{quote}
+      \(L < L_3\)：\(MP > AP\)，$AP$ 上升\\
+      \(L > L_3\)：\(MP < AP\)，$AP$ 下降\\
+      核心结论：$MP$ 穿过 $AP$ 最高点。
     \end{quote}
-
-    \item D 点（\(L_4\)）
-TP 的最高点，此处切线水平、斜率 = 0 → \(MP_L=0\)
-\(L>L_4\)，\(MP<0\)，总产量开始下降。
+  \item D 点（\(L_4\)）\\
+    $TP$ 的最高点，此处切线水平、斜率 = 0 $\rightarrow$ \(MP_L = 0\)\\
+    \(L > L_4\)，\(MP < 0\)，总产量开始下降。
 \end{enumerate}
 
 \textbf{三个生产阶段}
 
 \begin{enumerate}
-    \item 第 I 阶段：\(0<L<L_3\)（AP上升阶段）
-\(MP>AP>0\)，TP持续加速上升，AP 不断变大
-含义：劳动投入相对不足，增加工人，平均产量还在涨；厂商不会停在这里生产，继续加劳动有利可图。
-    \item 第 II  阶段：\(L_3<L<L_4\)（合理生产区间，经济区间 ✅）
-\(MP<AP\)，AP开始下降；但\(MP>0\)，TP 依然在增加，只是增速放缓
-起点：\(MP=AP\)（AP 最大）；终点：\(MP=0\)（TP 最大）
-厂商最优劳动投入一定落在这个区间，具体位置由成本收益决定。
-    \item 第 III 阶段：\(L>L_4\)
-\(MP<0\)，继续增加劳动，总产量 TP 反而下降
-人太多、拥挤内耗，绝对不合理，厂商绝不会选择这个区间。
-
+  \item 第 I 阶段：\(0 < L < L_3\)（AP 上升阶段）\\
+    $MP > AP > 0$，$TP$ 持续加速上升，$AP$ 不断变大\\
+    含义：劳动投入相对不足，增加工人，平均产量还在涨；厂商不会停在这里生产，继续加劳动有利可图。
+  \item 第 II 阶段：\(L_3 < L < L_4\)（合理生产区间，经济区间 $\checkmark$）\\
+    \(MP < AP\)，$AP$ 开始下降；但 \(MP > 0\)，$TP$ 依然在增加，只是增速放缓\\
+    起点：\(MP = AP\)（$AP$ 最大）；终点：\(MP = 0\)（$TP$ 最大）\\
+    厂商最优劳动投入一定落在这个区间，具体位置由成本收益决定。
+  \item 第 III 阶段：\(L > L_4\)\\
+    \(MP < 0\)，继续增加劳动，总产量 $TP$ 反而下降\\
+    人太多、拥挤内耗，绝对不合理，厂商绝不会选择这个区间。
 \end{enumerate}
 
 \section{生产类题目}
 
 生产类题目基础公式：
 总产量、平均产量与边际产量：
-$$ TP = f(L,K)$$
-$$ AP_L = \frac{TP}{L}$$
-$$ MP_L = \frac{\partial TP}{\partial L}$$
+\[
+  TP = f(L,K)
+\]
+\[
+  AP_L = \frac{TP}{L}
+\]
+\[
+  MP_L = \frac{\partial TP}{\partial L}
+\]
 
 成本约束公式：
-$$ C = wL + rK$$
+\[
+  C = wL + rK
+\]
 
 劳动、资本边际产量公式：
-$$ MP_L = \frac{\partial Q}{\partial L}$$
-$$ MP_K = \frac{\partial Q}{\partial K}$$
+\[
+  MP_L = \frac{\partial Q}{\partial L}
+\]
+\[
+  MP_K = \frac{\partial Q}{\partial K}
+\]
 
 生产者均衡的条件：
-$$\frac{MP_L}{w} = \frac{MP_K}{r}$$
+\[
+  \frac{MP_L}{w} = \frac{MP_K}{r}
+\]
 
 劳动对资本的边际技术替代率：
-$$ MRTS_{L,K} = -\frac{dK}{dL} = \frac{MP_L}{MP_K}$$
+\[
+  MRTS_{L,K} = -\frac{dK}{dL} = \frac{MP_L}{MP_K}
+\]
 
-\subsection{课堂例题1 任意产量函数}
+\subsection{课堂例题 1 任意产量函数}
 
-某企业只使用劳动$L$和资本$K$，二者均可调整。其生产函数为：
-$$ Q = 2\sqrt{LK}$$
-劳动价格$w=4$，资本价格$r=1$。企业计划生产40单位产品。\\
+某企业只使用劳动 $L$ 和资本 $K$，二者均可调整。其生产函数为：
+\[
+  Q = 2\sqrt{LK}
+\]
+劳动价格 $w = 4$，资本价格 $r = 1$。企业计划生产 40 单位产品。\\
 1．求实现该产量的成本最小化要素组合，以及最低总成本。\\
-2．有人建议使用$L=5$、$K=80$。判断这一组合能否完成产量目标，并与最优方案比较成本。
+2．有人建议使用 $L = 5$、$K = 80$。判断这一组合能否完成产量目标，并与最优方案比较成本。
 
-$$ MP_L = \frac{\partial Q}{\partial L} = \sqrt{\frac{K}{L}}$$
-$$ MP_K = \frac{\partial Q}{\partial K} = \sqrt{\frac{L}{K}}$$
+\[
+  MP_L = \frac{\partial Q}{\partial L} = \sqrt{\frac{K}{L}}
+\]
+\[
+  MP_K = \frac{\partial Q}{\partial K} = \sqrt{\frac{L}{K}}
+\]
 
-$$ \frac{MP_L}{MP_K} = \frac{w}{r} = \frac{4}{1}$$
-$$ \Rightarrow 4L = K$$
+\[
+  \frac{MP_L}{MP_K} = \frac{w}{r} = \frac{4}{1}
+\]
+\[
+  \Rightarrow 4L = K
+\]
 
-$$ Q = 2\sqrt{LK} = 2\sqrt{L \cdot 4L} = 4L = 40 \Rightarrow L=10, K=40$$
-$$ C = wL + rK = 4L + K = 4L + 4L = 8L = 80$$
+\[
+  Q = 2\sqrt{LK} = 2\sqrt{L \cdot 4L} = 4L = 40 \Rightarrow L = 10,\ K = 40
+\]
+\[
+  C = wL + rK = 4L + K = 4L + 4L = 8L = 80
+\]
 
 \subsection{柯布道格拉斯函数-成本最小化}
-生产函数：$Q=L^{0.4}K^{0.6}$，$w=10$，$r=5$，计划产量$Q=100$。
-求：成本最小化时的$L、K$，以及最小成本。
 
-$$MP_L = \frac{\partial Q}{\partial L} = 0.4L^{0.3}K^{0.6}$$
-$$MP_K = \frac{\partial Q}{\partial K} = 0.6L^{0.4}K^{0.5}$$
+生产函数：$Q = L^{0.4} K^{0.6}$，$w = 10$，$r = 5$，计划产量 $Q = 100$。
+求：成本最小化时的 $L, K$，以及最小成本。
 
-$$ \frac{MP_L}{MP_K} = \frac{w}{r} = \frac{10}{5} = 2$$
-$$ \Rightarrow L = 2K$$
+\[
+  MP_L = \frac{\partial Q}{\partial L} = 0.4 L^{-0.6} K^{0.6}
+\]
+\[
+  MP_K = \frac{\partial Q}{\partial K} = 0.6 L^{0.4} K^{-0.4}
+\]
 
-$$ Q = 100 = L^{0.4}K^{0.6} = 100 \Rightarrow L=10, K=10$$
-$$ C = wL+rK = 10 \times 10 + 5 \times 10 = 100$$
+\[
+  \frac{MP_L}{MP_K}
+  = \frac{0.4 L^{-0.6} K^{0.6}}{0.6 L^{0.4} K^{-0.4}}
+  = \frac{2}{3} \cdot \frac{K}{L}
+  = \frac{w}{r} = \frac{10}{5} = 2
+\]
+\[
+  \Rightarrow \frac{K}{L} = 3 \Rightarrow K = 3L
+\]
+
+\[
+  Q = L^{0.4} K^{0.6}
+    = L^{0.4}(3L)^{0.6}
+    = 3^{0.6} L = 100
+\]
+\[
+  \Rightarrow L = \frac{100}{3^{0.6}} \approx 51.73,\quad
+  K = 3L \approx 155.18
+\]
+\[
+  C = wL + rK
+    = 10 \times 51.73 + 5 \times 155.18
+    \approx 1293.2
+\]
 
 \subsection{完全互补品（里昂惕夫）Leontief-成本最小化}
-完全互补（里昂惕夫）生产函数：\(\boldsymbol{Q=\min(aL,bK)}\) \\
-\(MP_L、MP_K\) 在拐点处不可导，分三段讨论。以 \(Q=\min(aL,bK)\)，最优配比 \(aL=bK\) 为分界：
 
-生产函数：$Q=\min(3L,2K)$，$w=6$，$r=3$，目标产量$Q=60$。
-求：成本最小化的$L、K$与最小成本。
+完全互补（里昂惕夫）生产函数：\(\boldsymbol{Q = \min(aL, bK)}\)\\
+\(MP_L, MP_K\) 在拐点处不可导，分三段讨论。以 \(Q = \min(aL, bK)\)，最优配比 \(aL = bK\) 为分界：
 
-根据完全互补品最优比例满足$aL=bK$。$3L=2K$。
-$$ Q=60 \Rightarrow 3L = 60, 2K=60$$
-$$ \Rightarrow L=20, K=30$$
-$$C=6\times20+3\times 30 = 210$$
-$$ C = wL +rK = 6 \times L + 3 \times \frac{3}{2} L = \frac{21}{2} L = 210$$
+生产函数：$Q = \min(3L, 2K)$，$w = 6$，$r = 3$，目标产量 $Q = 60$。
+求：成本最小化的 $L, K$ 与最小成本。
+
+根据完全互补品最优比例满足 $aL = bK$。$3L = 2K$。
+\[
+  Q = 60 \Rightarrow 3L = 60,\qquad 2K = 60
+\]
+\[
+  \Rightarrow L = 20,\qquad K = 30
+\]
+\[
+  C = 6 \times 20 + 3 \times 30 = 210
+\]
+\[
+  C = wL + rK = 6 \times L + 3 \times \frac{3}{2} L = \frac{21}{2} L = 210
+\]
 
 \subsection{柯布道格拉斯函数-产量最大化}
-生产函数：\(Q=L^{0.6}K^{0.5}\)，\(w=2，r=4\)，总预算成本\(C=120\)。\\
-求：产量最大化的\(L,K\)，以及最大产量。
 
+生产函数：\(Q = L^{0.6} K^{0.5}\)，\(w = 2\)，\(r = 4\)，总预算成本 \(C = 120\)。\\
+求：产量最大化的 \(L, K\)，以及最大产量。
 
-$$MP_L = \frac{\partial Q}{\partial L} = 0.6L^{-0.4}K^{0.5}$$
-$$MP_K = \frac{\partial Q}{\partial K} = 0.5L^{0.6}K^{-0.5}$$
+\[
+  MP_L = \frac{\partial Q}{\partial L} = 0.6 L^{-0.4} K^{0.5}
+\]
+\[
+  MP_K = \frac{\partial Q}{\partial K} = 0.5 L^{0.6} K^{-0.5}
+\]
 
-$$\frac{MP_L}{MP_K} = \frac{w}{r} = \frac{2}{4} = \frac{1}{2}$$
-$$\Rightarrow \frac{0.6L^{-0.4}K^{0.5}}{0.5L^{0.6}K^{-0.5}} = \frac{1.2K}{L} = \frac{1}{2} \Rightarrow L = 2.4K$$
+\[
+  \frac{MP_L}{MP_K} = \frac{w}{r} = \frac{2}{4} = \frac{1}{2}
+\]
+\[
+  \Rightarrow \frac{0.6 L^{-0.4} K^{0.5}}{0.5 L^{0.6} K^{-0.5}}
+    = \frac{1.2K}{L} = \frac{1}{2} \Rightarrow L = 2.4K
+\]
 
-$$C = wL+rK = 2L + 4K = 120$$
-$$\Rightarrow 2(2.4K) + 4K = 120 \Rightarrow 8.8K = 120 \Rightarrow K = \frac{150}{11} \approx 13.64$$
-$$L = 2.4 \times \frac{150}{11} = \frac{360}{11} \approx 32.73$$
+\[
+  C = wL + rK = 2L + 4K = 120
+\]
+\[
+  \Rightarrow 2(2.4K) + 4K = 120 \Rightarrow 8.8K = 120
+  \Rightarrow K = \frac{150}{11} \approx 13.64
+\]
+\[
+  L = 2.4 \times \frac{150}{11} = \frac{360}{11} \approx 32.73
+\]
 
-$$Q = L^{0.6}K^{0.5} = \left(\frac{360}{11}\right)^{0.6}\left(\frac{150}{11}\right)^{0.5} \approx 29.77$$
+\[
+  Q = L^{0.6} K^{0.5}
+    = \left(\frac{360}{11}\right)^{0.6}
+      \left(\frac{150}{11}\right)^{0.5} \approx 29.94
+\]
 
 \section{完全竞争市场}
 
 \subsection{成本曲线}
+
 \begin{center}
-    \includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{fig/成本曲线.png}
+  \includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{fig/成本曲线.png}
 \end{center}
 
 \subsection{完全竞争市场的基础公式}
+
 \textbf{成本相关}
 \begin{itemize}
-    \item TFC（总固定成本）
-    \item TVC（总可变成本）
-    \item TC（总成本）
-    $$ TC = TFC + TVC $$
-    \item MC（边际成本）
-    $$ MC = \frac{\Delta TC}{\Delta Q} = \frac{dTC}{dQ}$$
-    \item AFC（平均固定成本）
-    $$ AFC = \frac{TFC}{Q}$$
-    \item AVC（平均可变成本）
-    $$ AVC = \frac{TVC}{Q}$$
+  \item TFC（总固定成本）
+  \item TVC（总可变成本）
+  \item TC（总成本）
+    \[
+      TC = TFC + TVC
+    \]
+  \item MC（边际成本）
+    \[
+      MC = \frac{\Delta TC}{\Delta Q} = \frac{dTC}{dQ}
+    \]
+  \item AFC（平均固定成本）
+    \[
+      AFC = \frac{TFC}{Q}
+    \]
+  \item AVC（平均可变成本）
+    \[
+      AVC = \frac{TVC}{Q}
+    \]
     关系：
-    $$ AC = AVC+AFC$$
+    \[
+      AC = AVC + AFC
+    \]
 \end{itemize}
+
 \textbf{利润相关}
-\begin{itemize}
-    \item $$TR = P \cdot Q$$
-    \item $$AR = \frac{TR}{Q} = P$$
-    \item $$MR = \frac{\Delta TR}{\Delta Q} = \frac{dTR}{dQ}$$
-    \item $$\pi = TR - TC$$
-    \textbf{在完全竞争市场中}
-    $$ P = MR = AR$$
-\end{itemize}
+\[
+\begin{aligned}
+  TR &= P \cdot Q \\
+  AR &= \frac{TR}{Q} = P \\
+  MR &= \frac{\Delta TR}{\Delta Q} = \frac{dTR}{dQ} \\
+  \pi &= TR - TC
+\end{aligned}
+\]
+\textbf{在完全竞争市场中}
+\[
+  P = MR = AR
+\]
+
 \textbf{完全竞争市场下企业利润最大化的条件}
 
-必要条件：$ \pi'(Q) = 0$
-$$ P = MR=MC$$
+必要条件：$\pi'(Q) = 0$
+\[
+  P = MR = MC
+\]
 推导：
-$$ \pi = TR(Q) - TC(Q)$$
-$$ \frac{d\pi}{dQ} = \frac{dTR}{dQ} - \frac{dTC}{dQ} = MR - MC = 0$$
-$$ \Rightarrow MR = MC$$
+\[
+  \pi = TR(Q) - TC(Q)
+\]
+\[
+  \frac{d\pi}{dQ} = \frac{dTR}{dQ} - \frac{dTC}{dQ} = MR - MC = 0
+\]
+\[
+  \Rightarrow MR = MC
+\]
 
 充分条件：$\pi''(Q) < 0$
-$$ \frac{dMC(Q)}{dQ} > 0$$
+\[
+  \frac{dMC(Q)}{dQ} > 0
+\]
 
 \begin{center}
-    \includegraphics[width=0.6\textwidth,,keepaspectratio]{fig/MC斜率大于0.png}
+  \includegraphics[width=0.6\textwidth,keepaspectratio]{fig/MC斜率大于0.png}
 \end{center}
 
-在图像上，即利润最大化的点在A点，而不是B点。因为B点的右侧$MC<MR$继续生产能够获得利润。
+在图像上，即利润最大化的点在 A 点，而不是 B 点。因为 B 点的右侧 $MC < MR$ 继续生产能够获得利润。
 
 \textbf{完全竞争企业的亏损决策}
 \begin{enumerate}
-    \item 先判断总盈亏：\\
-    $\pi=TR-TC=(P-ATC)\cdot Q$
+  \item 先判断总盈亏：\\
+    $\pi = TR - TC = (P - ATC) \cdot Q$
     \begin{itemize}
-        \item \(P>ATC\)：盈利，\(\pi>0\)
-        \item \(P=ATC\)：盈亏平衡点，\(\pi=0\)（仍保留正常利润）
-        \item \(P<ATC\)：经济亏损
+      \item \(P > ATC\)：盈利，\(\pi > 0\)
+      \item \(P = ATC\)：盈亏平衡点，\(\pi = 0\)（仍保留正常利润）
+      \item \(P < ATC\)：经济亏损
     \end{itemize}
     \begin{center}
-    \includegraphics[width=0.6\textwidth,,keepaspectratio]{比较总盈亏.png}
+      \includegraphics[width=0.6\textwidth,keepaspectratio]{fig/比较总盈亏.png}
     \end{center}
-    \item 再判断亏损要不要继续生产（比较$P$和$minAVC$）
+  \item 再判断亏损要不要继续生产（比较 $P$ 和 $\min AVC$）
     \begin{itemize}
-        \item \(\boldsymbol{P > \min AVC}\)：继续生产
+      \item \(\boldsymbol{P > \min AVC}\)：继续生产\\
         收益覆盖全部可变成本，还能收回一部分固定成本；停产则亏掉全部 TFC。
-        \item \(\boldsymbol{P = \min AVC}\)：关门点（停产临界点）
-        \item \(\boldsymbol{P < \min AVC}\)：停产，\(q=0\)
+      \item \(\boldsymbol{P = \min AVC}\)：关门点（停产临界点）
+      \item \(\boldsymbol{P < \min AVC}\)：停产，\(q = 0\)\\
         连可变成本都收不回，生产亏得比固定成本还多。
     \end{itemize}
-    \item 亏损 $= (ATC-P)\cdot Q$ 直观理解：\\
+  \item 亏损 $= (ATC - P) \cdot Q$ 直观理解：\\
     $ATC$：每生产一单位产品的全部成本；\\
     $P$：卖掉一单位能收到的钱。每卖一件，平均亏：\(\boldsymbol{ATC - P}\)；\\
     一共卖 $Q$ 件，总亏损 = 单件平均亏损 $\times$ 产量。
@@ -440,57 +726,92 @@ $$ \frac{dMC(Q)}{dQ} > 0$$
 \subsection{完全竞争市场课堂例题}
 
 \begin{enumerate}
-    \item 某完全竞争企业在边际成本递增段满足$P=MC$时，产量为10，价格为8元，平均总成本为11元，平均可变成本为6元。固定成本停产后仍须支付。该企业的最优短期决策及亏损为：
+  \item 某完全竞争企业在边际成本递增段满足 $P = MC$ 时，产量为 10，价格为 8 元，平均总成本为 11 元，平均可变成本为 6 元。固定成本停产后仍须支付。该企业的最优短期决策及亏损为：
     \begin{enumerate}[label={\Alph*.},topsep=0pt,itemsep=0pt]
-        \item 停产亏损30元
-        \item 继续生产，亏损50元
-        \item 停产，亏损50元
-        \item 继续生产，亏损30元
+      \item 停产亏损 30 元
+      \item 继续生产，亏损 50 元
+      \item 停产，亏损 50 元
+      \item 继续生产，亏损 30 元
     \end{enumerate}
     答案：\textbf{D}。\\
-    继续生产的亏损$=(ATC-P)Q=(11-8)\times10=30$元。固定成本$=(ATC-AVC)Q=(11-6)\times10=50$元，停产则亏损50元。因$P>AVC$，继续生产能弥补部分固定成本，亏损较小。
+    继续生产的亏损 $= (ATC - P)Q = (11 - 8) \times 10 = 30$ 元。固定成本 $= (ATC - AVC)Q = (11 - 6) \times 10 = 50$ 元，停产则亏损 50 元。因 $P > AVC$，继续生产能弥补部分固定成本，亏损较小。
 
-    \item 劳动是企业唯一的可变投入，工资率$w=60$元且保持不变。在某一投入水平上，劳动边际产量$MP_L=5$，劳动平均产量$AP_L=4$。该点的边际成本$MC$和平均可变成本$AVC$分别为：
+  \item 劳动是企业唯一的可变投入，工资率 $w = 60$ 元且保持不变。在某一投入水平上，劳动边际产量 $MP_L = 5$，劳动平均产量 $AP_L = 4$。该点的边际成本 $MC$ 和平均可变成本 $AVC$ 分别为：
     \begin{enumerate}[label={\Alph*.},topsep=0pt,itemsep=0pt]
-        \item MC=12元,AVC=15元
-        \item MC=60元,AVC=60元
-        \item MC=15元,AVC=12元
-        \item MC=300元,AVC=240元
+      \item $MC = 12$ 元，$AVC = 15$ 元
+      \item $MC = 60$ 元，$AVC = 60$ 元
+      \item $MC = 15$ 元，$AVC = 12$ 元
+      \item $MC = 300$ 元，$AVC = 240$ 元
     \end{enumerate}
     答案：\textbf{A}。\\
     本题公式推导：\\
-    唯一可变投入：劳动；可变成本 \(\boldsymbol{VC = w\cdot L}\)
+    唯一可变投入：劳动；可变成本 \(\boldsymbol{VC = w \cdot L}\)
     定义：
-    $$MP_L = \frac{\Delta Q}{\Delta L},AP_L = \frac{Q}{L}$$
-    $$MC = \frac{\Delta TC}{\Delta Q} = \frac{\Delta VC}{\Delta Q} = \frac{w\cdot \Delta L}{\Delta Q} = \frac{w}{\frac{\Delta Q}{\Delta L}} =\frac{w}{MP_L}$$
-    $$ \Rightarrow MC = \frac{60}{5} = 12$$
-    $$ AVC = \frac{VC}{Q} = \frac{w\cdot L}{Q} = \frac{w}{\frac{Q}{L}} = \frac{w}{AP_L}$$
-    $$ \Rightarrow AVC = \frac{60}{4} = 15$$
-    故：$MC=12$元，$AVC=15$元。
+    \[
+      MP_L = \frac{\Delta Q}{\Delta L},\qquad AP_L = \frac{Q}{L}
+    \]
+    \[
+      MC = \frac{\Delta TC}{\Delta Q} = \frac{\Delta VC}{\Delta Q}
+         = \frac{w \cdot \Delta L}{\Delta Q}
+         = \frac{w}{\frac{\Delta Q}{\Delta L}} = \frac{w}{MP_L}
+    \]
+    \[
+      \Rightarrow MC = \frac{60}{5} = 12
+    \]
+    \[
+      AVC = \frac{VC}{Q} = \frac{w \cdot L}{Q}
+          = \frac{w}{\frac{Q}{L}} = \frac{w}{AP_L}
+    \]
+    \[
+      \Rightarrow AVC = \frac{60}{4} = 15
+    \]
+    故：$MC = 12$ 元，$AVC = 15$ 元。
 
-    \item 已知某完全竞争厂商短期总成本函数：\(TC=0.1Q^3-2Q^2+15Q+10\)，市场价格 \(P=55\)，厂商利润最大化条件：\(P=MC\)。
+  \item 已知某完全竞争厂商短期总成本函数：\(TC = 0.1Q^3 - 2Q^2 + 15Q + 10\)，市场价格 \(P = 55\)，厂商利润最大化条件：\(P = MC\)。
     求：
     \begin{enumerate}[label={\arabic*},topsep=0pt,itemsep=0pt]
-        \item 利润最大化产量 Q；
-        \item 最大利润；
-        \item 判断该厂商是否继续生产。
+      \item 利润最大化产量 Q；
+      \item 最大利润；
+      \item 判断该厂商是否继续生产。
     \end{enumerate}
-    $$MC=\frac{dTC}{dQ}=0.3Q^2-4Q+15$$
-    $$\text{最大利润条件: }P=MC$$
-    $$0.3Q^2-4Q+15 = 55$$
-    $$ \Rightarrow 3Q^2-40Q-400=0$$
-    舍去负解：\(\boldsymbol{Q=20}\)
-    $$\pi=TR-TC$$
-    $$TR=P\cdot Q=55\times 20=1100$$
-    代入 \(Q=20\)：
-    $$TC=0.1\times 20^3-2\times 20^2+15\times 20+10 = 31$$
-    $$\pi=1100 - 310 = \boldsymbol{790}$$
+    \[
+      MC = \frac{dTC}{dQ} = 0.3Q^2 - 4Q + 15
+    \]
+    \[
+      \text{最大利润条件:}\quad P = MC
+    \]
+    \[
+      0.3Q^2 - 4Q + 15 = 55
+    \]
+    \[
+      \Rightarrow 3Q^2 - 40Q - 400 = 0
+    \]
+    舍去负解：\(\boldsymbol{Q = 20}\)
+    \[
+      \pi = TR - TC
+    \]
+    \[
+      TR = P \cdot Q = 55 \times 20 = 1100
+    \]
+    代入 \(Q = 20\)：
+    \[
+      TC = 0.1 \times 20^3 - 2 \times 20^2 + 15 \times 20 + 10 = 310
+    \]
+    \[
+      \pi = 1100 - 310 = \boldsymbol{790}
+    \]
     判断是否生产
-    $$VC=0.1Q^3-2Q^2+15Q$$
-    $$AVC=\frac{VC}{Q}=0.1Q^2-2Q+15$$
-    代入 \(Q=20\)：
-    $$AVC=0.1\times 20^2-2\times 20+15 = 15$$
-    \(P=55>AVC=15\)，满足继续生产条件。
+    \[
+      VC = 0.1Q^3 - 2Q^2 + 15Q
+    \]
+    \[
+      AVC = \frac{VC}{Q} = 0.1Q^2 - 2Q + 15
+    \]
+    代入 \(Q = 20\)：
+    \[
+      AVC = 0.1 \times 20^2 - 2 \times 20 + 15 = 15
+    \]
+    \(P = 55 > AVC = 15\)，满足继续生产条件。
 \end{enumerate}
 
 \section{不完全竞争市场}
@@ -498,156 +819,348 @@ $$ \frac{dMC(Q)}{dQ} > 0$$
 \subsection{垄断}
 \subsubsection{垄断企业的基本知识点}
 
+垄断企业面临的是整个市场的需求函数。垄断企业是市场中唯一的生产者，对垄断企业产品的需求就是整个市场的需求。\\
+\textbf{垄断企业的供给曲线是不存在的！}
+
+\begin{quote}
+  供给曲线：给定一个价格，有唯一的一个企业愿意且能够提供的产品量。
+\end{quote}
+
 \begin{center}
-    \includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{fig/垄断企业面临的需求曲线和收益曲线.png}
+  \includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{fig/垄断企业面临的需求曲线和收益曲线.png}
 \end{center}
 
-认为垄断企业的需求曲线是线性的，也是市场的需求函数，是向下倾斜的直线。垄断企业的需求函数写为:
-$$ P = \alpha - \beta Q$$
+认为垄断企业的需求曲线是线性的，也是市场的需求函数，是向下倾斜的直线。垄断企业的需求函数写为：
+\[
+  P = \alpha - \beta Q
+\]
 由需求函数可以求出总收益函数、平均收益函数和边际收益函数：
-$$ R = PQ = (\alpha - \beta Q)Q = \alpha Q - \beta Q^2$$
-$$ AR = \frac{PQ}{Q}=  P= \alpha - \beta Q$$
-$$MR = \frac{d}{dQ}(\alpha Q-\beta Q^2) = \alpha-2\beta Q$$
+\[
+  R = PQ = (\alpha - \beta Q)Q = \alpha Q - \beta Q^2
+\]
+\[
+  AR = \frac{PQ}{Q} = P = \alpha - \beta Q
+\]
+\[
+  MR = \frac{d}{dQ}(\alpha Q - \beta Q^2) = \alpha - 2\beta Q
+\]
 垄断企业的成本函数与完全竞争企业相同，成本函数为：
-$$ TC = TFC + TVC$$
-$$ MC = \frac{dTC}{dQ}$$
-$$AVC = \frac{TVC}{Q}$$
+\[
+  TC = TFC + TVC
+\]
+\[
+  MC = \frac{dTC}{dQ}
+\]
+\[
+  AVC = \frac{TVC}{Q}
+\]
 
 \textbf{垄断企业的盈利/停产判断}
 \begin{itemize}
-    \item $P>AC$-->获得正经济利润
-    \item $AVC<P<AC$-->短期继续生产，亏损但可弥补部分固定成本
-    \item $P<AVC$-->短期停产
+  \item $P > AC \Rightarrow$ 获得正经济利润
+  \item $AVC < P < AC \Rightarrow$ 短期继续生产，亏损但可弥补部分固定成本
+  \item $P < AVC \Rightarrow$ 短期停产
 \end{itemize}
 
 \textbf{垄断企业的短期均衡}
 \begin{center}
-    \includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{fig/垄断企业的短期利润最大化.png}
+  \includegraphics[width=0.6\textwidth,height=0.7\textheight,keepaspectratio]{fig/垄断企业的短期利润最大化.png}
 \end{center}
 
 垄断企业\textbf{短期利润最大化}的一阶条件为：
-$$MR = MC$$
+\[
+  MR = MC
+\]
+
 \subsubsection{垄断企业的例题}
-例题1：
-题目：垄断厂商需求 \(P=100-2Q\)，总成本 \(TC=Q^2+20Q\)，求利润最大化产量、价格、利润。\\
+例题 1：
+题目：垄断厂商需求 \(P = 100 - 2Q\)，总成本 \(TC = Q^2 + 20Q\)，求利润最大化产量、价格、利润。\\
 解：
-$$TR=P\cdot Q=(100-2Q)Q=100Q-2Q^2$$
-$$MR=\dfrac{dTR}{dQ}=100-4Q$$
-$$MC=\dfrac{dTC}{dQ}=2Q+20$$
-令 \(MR=MC\)
+\[
+  TR = P \cdot Q = (100 - 2Q)Q = 100Q - 2Q^2
+\]
+\[
+  MR = \frac{dTR}{dQ} = 100 - 4Q
+\]
+\[
+  MC = \frac{dTC}{dQ} = 2Q + 20
+\]
+令 \(MR = MC\)
 
 \begin{align*}
-100-4Q &= 2Q+20 \\
-6Q &= 80 \\
-Q^* &= \dfrac{40}{3}\approx 13.33
+  100 - 4Q &= 2Q + 20 \\
+  6Q &= 80 \\
+  Q^* &= \frac{40}{3} \approx 13.33
 \end{align*}
 
 代入需求：
-\(P^*=100-2\times \dfrac{40}{3}= \dfrac{220}{3}\approx 73.33\)
+\[
+  P^* = 100 - 2 \times \frac{40}{3} = \frac{220}{3} \approx 73.33
+\]
 算利润：
 
 \begin{align*}
-TC\left(\frac{40}{3}\right) &= \left(\frac{40}{3}\right)^2+20\cdot \frac{40}{3}\\
-\pi &= P^*Q^* - TC
+  TC\left(\frac{40}{3}\right) &= \left(\frac{40}{3}\right)^2 + 20 \cdot \frac{40}{3} \\
+  \pi &= P^* Q^* - TC
 \end{align*}
-$$\boldsymbol{\pi=\dfrac{1600}{3}\approx 533.33}$$
+\[
+  \boldsymbol{\pi = \frac{1600}{3} \approx 533.33}
+\]
 
-例题2：
-某垄断厂商面临需求函数：\(P=80-Q\)，总成本函数：\(TC=Q^2+40Q+100\)。\\
+例题 2：
+某垄断厂商面临需求函数：\(P = 80 - Q\)，总成本函数：\(TC = Q^2 + 40Q + 100\)。\\
 （1）求利润最大化产量、价格；\\
 （2）判断该厂商短期是否应该继续生产。\\
 解
 
+\[
+  TR = P \cdot Q = (80 - Q)Q = 80Q - Q^2
+\]
+\[
+  MR = \frac{dTR}{dQ} = 80 - 2Q
+\]
 
-$$TR=P\cdot Q=(80-Q)Q=80Q-Q^2$$
-$$MR=\frac{dTR}{dQ}=80-2Q$$
+\[
+  TFC = 100
+\]
+\[
+  TVC = Q^2 + 40Q
+\]
+\[
+  MC = \frac{dTC}{dQ} = 2Q + 40
+\]
+\[
+  AVC = \frac{TVC}{Q} = Q + 40
+\]
 
-
-$$TFC=100$$
-$$TVC=Q^2+40Q$$
-$$MC=\frac{dTC}{dQ}=2Q+40$$
-$$AVC=\frac{TVC}{Q}=Q+40$$
-
-
-令 $MR=MC$
-
+令 $MR = MC$
 
 \begin{align*}
-80-2Q &= 2Q+40 \\
-4Q &= 40 \\
-Q^* &= 10
+  80 - 2Q &= 2Q + 40 \\
+  4Q &= 40 \\
+  Q^* &= 10
 \end{align*}
 
+\[
+  P^* = 80 - 10 = 70
+\]
 
-$$P^*=80-10=70$$
+将 \(Q = 10\) 代入平均可变成本：
+\[
+  AVC = Q + 40 = 10 + 40 = 50
+\]
+因为 \(P^* = 70 > AVC = 50\)，所以短期应继续生产。
 
+例题 3：
+某垄断企业的最优正产量为 20，价格为 12 元，平均总成本为 15 元，平均可变成本为 9 元，固定成本停产后仍须支付。短期内应：
+\begin{enumerate}[label={\Alph*.},topsep=0pt,itemsep=0pt]
+  \item 停产 亏损 60 元
+  \item 继续生产 亏损 120 元
+  \item 继续生产 亏损 60 元
+  \item 停产 亏损 120 元
+\end{enumerate}
 
-判断生产决策：比较 P 与 AVC
-$$AVC|_{Q=10}=10+40=50$$
-$$P^*=70 > AVC=50$$
+判断生产决策：比较 $P$ 与 $AVC$
+\[
+  P = 12 > AVC = 9
+\]
+因此应继续生产，亏损为
+\[
+  (ATC - P) \cdot Q = (15 - 12) \times 20 = 60 \text{ 元}
+\]
+即选择 \textbf{C}。
+
 \subsection{垄断竞争}
 
+垄断竞争市场上企业众多、各自份额很小，产品有差异且替代性较强。因此，企业具有一定定价能力。
+\begin{itemize}
+    \item 主观需求曲线 $d$：假定其他企业价格不变。企业单独降价还会吸引竞争者的顾客，因此曲线相对平缓。
+    \item 实际需求曲线 $D$：课件对称模型中，其他企业也同时、同幅度调价。相对价格不变，曲线相对陡峭。
+    \item 企业按主观需求曲线及相应的 $MR$ 制定计划；短期均衡时，$d$ 与 $D$ 交点的产量，恰好等于相应 $MR$ 与 $MC$ 交点决定的产量。
+\end{itemize}
+
+\noindent \textbf{练习：} 企业单独降价与所有企业同幅度降价，哪种情况下该企业销量增加更多?
+
+\noindent \textbf{答案：} 单独降价时增加更多，因为除了原有顾客增购，还可以吸引部分竞争者的顾客。
+
+
 \subsection{寡头}
+
 \subsubsection{古诺模型的基本知识点}
 
 古诺模型具有以下的基本假设：
 \begin{enumerate}
-    \item 双寡头生产同质商品，且决策的变量是产量。
-    \item 给定对手的产量固定不变，选择自身产量最大化自己的利润\textbf{（核心假设）}
-    \item 不联合、各自最大化自身利润。
+  \item 双寡头生产同质商品，且决策的变量是产量。
+  \item 给定对手的产量固定不变，选择自身产量最大化自己的利润\textbf{（核心假设）}
+  \item 不联合、各自最大化自身利润。
 \end{enumerate}
 
 古诺模型假设市场上有两个寡头竞争，它们的总产量即为市场的产量：
-$$ P = \alpha - \beta (Q_1 + Q_2)$$
+\[
+  P = \alpha - \beta (Q_1 + Q_2)
+\]
 其中认为成本函数如下：
-$$ TC_1 = c_1\ Q_1, \quad TC_2 = c_2\ Q_2$$
-$c$是生产一个商品的成本，那么：\\
-$$ MC_1 = c_1, \quad MC_2 = c_2$$
+\[
+  TC_1 = c_1 Q_1, \quad TC_2 = c_2 Q_2
+\]
+$c$ 是生产一个商品的成本，那么：
+\[
+  MC_1 = c_1, \quad MC_2 = c_2
+\]
 古诺模型中，两个寡头的收益函数如下计算：\\
-厂商1：\\
-$$R_1 = PQ_1 = [\alpha - \beta(Q_1+Q_2)]Q_1 = \alpha Q_1 - \beta Q_1 Q_2 - \beta Q_1^2$$
-$$MR_1 = \frac{\partial R_1}{\partial Q_1} = \alpha - 2\beta Q_1 - \beta Q_2$$
-厂商2：\\
-$$R_2 = PQ_2 = [\alpha - \beta(Q_1+Q_2)]Q_2 = \alpha Q_2 - \beta Q_1 Q_2 - \beta Q_2^2$$
+厂商 1：
+\[
+  R_1 = P Q_1 = [\alpha - \beta(Q_1 + Q_2)]Q_1
+      = \alpha Q_1 - \beta Q_1 Q_2 - \beta Q_1^2
+\]
+\[
+  MR_1 = \frac{\partial R_1}{\partial Q_1} = \alpha - 2\beta Q_1 - \beta Q_2
+\]
+厂商 2：
+\[
+  R_2 = P Q_2 = [\alpha - \beta(Q_1 + Q_2)]Q_2
+      = \alpha Q_2 - \beta Q_1 Q_2 - \beta Q_2^2
+\]
 
 两个厂商的利润为：
-$$ \pi_1 = P \cdot Q_1 - TC_1 = (\alpha - \beta(Q_1+Q_2))Q_1 - c_1 Q_1$$
-$$ \pi_2 = P \cdot Q_2 - TC_2 = (\alpha - \beta(Q_1+Q_2))Q_2 - c_2 Q_2$$
+\[
+  \pi_1 = P \cdot Q_1 - TC_1 = (\alpha - \beta(Q_1 + Q_2))Q_1 - c_1 Q_1
+\]
+\[
+  \pi_2 = P \cdot Q_2 - TC_2 = (\alpha - \beta(Q_1 + Q_2))Q_2 - c_2 Q_2
+\]
 
 对自身产量求导，可以得到两家厂商的反应函数：
-$$Q_1 = \frac{a-c}{2b} - \frac{1}{2}Q_2 = \frac{a-c-bQ_2}{2b}$$
-$$Q_2 = \frac{a-c}{2b} - \frac{1}{2}Q_1 = \frac{a-c-bQ_1}{2b}$$
+\[
+  Q_1 = \frac{a - c}{2b} - \frac{1}{2}Q_2 = \frac{a - c - bQ_2}{2b}
+\]
+\[
+  Q_2 = \frac{a - c}{2b} - \frac{1}{2}Q_1 = \frac{a - c - bQ_1}{2b}
+\]
 联立两式求得古诺均衡为：
-$$Q_1^* = Q_2^* = \frac{a-c}{3b}$$
-$$Q^* = Q_1^* + Q_2^* = \frac{2(a-c)}{3b}$$
+\[
+  Q_1^* = Q_2^* = \frac{a - c}{3b}
+\]
+\[
+  Q^* = Q_1^* + Q_2^* = \frac{2(a - c)}{3b}
+\]
 均衡价格：
-$$P^* = a - b(Q_1^* + Q_2^*) = a - b\left[\frac{4(a-c)}{3b}\right] = \frac{a+2c}{3}$$
+\[
+  P^* = a - b(Q_1^* + Q_2^*)
+      = a - b\left[\frac{2(a - c)}{3b}\right] = \frac{a + 2c}{3}
+\]
 均衡的利润：
-$$\pi_1^* = \pi_2^* = (P^* - c)Q_1^* = \left(\frac{a+2c}{3} - c\right)\frac{a-c}{3b} = \frac{(a-c)^2}{9b}$$
-$$\Pi^* = \frac{2(a-c)^2}{9b}$$
+\[
+  \pi_1^* = \pi_2^* = (P^* - c)Q_1^*
+  = \left(\frac{a + 2c}{3} - c\right)\frac{a - c}{3b}
+  = \frac{(a - c)^2}{9b}
+\]
+\[
+  \Pi^* = \frac{2(a - c)^2}{9b}
+\]
+
+\textbf{Example 1:}\\
+古诺双寡头，市场需求\(P=90-Q_1-Q_2\)，两家厂商边际成本均为 0，古诺均衡每家产量为（）
+\begin{enumerate}[label={\Alph*.},topsep=0pt,itemsep=0pt]
+  \item 15
+  \item 30
+  \item 45
+  \item 60
+\end{enumerate}
+已知：\(P=90-Q_1-Q_2,\;MC_1=MC_2=0\)
+厂商 1 利润：
+\[\pi_1=(90-Q_1-Q_2)Q_1\]
+对\(Q_1\)求偏导，一阶条件：
+\[\frac{\partial \pi_1}{\partial Q_1}=90-2Q_1-Q_2=0\]
+厂商 1 反应函数：\(Q_1=45-\dfrac12 Q_2\) \\
+对称，厂商 2 反应函数：\(Q_2=45-\dfrac12 Q_1\)联立，代入\(Q_1=Q_2\)：
+\[Q_1=45-\frac12 Q_1 \implies \frac32 Q_1=45 \implies Q_1=30\]
+\[Q_2=30\]
+✅ 答案：B
 
 \subsubsection{卡特尔}
+
 卡特尔：寡头厂商之间达成公开合谋协议，统一决策产量 / 价格，追求行业总利润最大化，而不是各自单独最大化自身利润，行为等价于一个垄断厂商。
 
 市场需求：
-$$ P = \alpha- Q, \quad Q = Q_1 + Q_2$$
+\[
+  P = \alpha - Q, \quad Q = Q_1 + Q_2
+\]
 总收益：
-$$TR = P \cdot Q = (\alpha - Q)Q = \alpha Q - Q^2$$
+\[
+  TR = P \cdot Q = (\alpha - Q)Q = \alpha Q - Q^2
+\]
 
 卡特尔的利润最大化条件和垄断完全一样：
-$$MR = MC$$
+\[
+  MR = MC
+\]
 
 大小关系（线性需求、对称、MC 常数）
-\[Q_{\text{卡特尔}} < Q_{\text{古诺}} < Q_{\text{完全竞争}}\]
-\[P_{\text{卡特尔}} > P_{\text{古诺}} > P_{\text{完全竞争}}\]
+\[
+  Q_{\text{卡特尔}} < Q_{\text{古诺}} < Q_{\text{完全竞争}}
+\]
+\[
+  P_{\text{卡特尔}} > P_{\text{古诺}} > P_{\text{完全竞争}}
+\]
+
+\section{生产要素市场和收入分配}
+
+\subsection{生产要素市场的基础知识点}
+\textbf{边际产量} \(MP_L\)，增加一单位劳动带来产量增量。
+\[MP_L=\frac{\Delta Q}{\Delta L}=\frac{\partial Q}{\partial L}\]
+\textbf{边际产品价值} \(VMP_L\)，每新增一单位劳动，给企业带来的收益增量。
+\[VMP_L = P\cdot MP_L\]
+$VMP$ 曲线向右下方倾斜，源于边际产量递减规律。\\
+企业最优劳动雇佣条件：\(\boldsymbol{VMP_L = P\cdot MP_L = w}\)
+
+劳动供给：消费者对【劳动 — 闲暇】选择总时间禀赋 \(\bar T\)：分为闲暇H，劳动供给\(L_s\) \\
+\[\boldsymbol{\bar T = H + L_s}\]
+收入：\(c = w\cdot L_s + Y\)，Y是非劳动收入。 \\
+预算约束改写：\\
+\[c + wH = w\bar T + Y\]
+消费者最优（效用最大化）效用\(U(c,H)\)，消费c、闲暇H。\\
+\[\boldsymbol{\frac{MU_H}{MU_C}=w}\]\\
+含义：闲暇的边际效用 / 消费品边际效用 = 工资；工资是闲暇的机会成本。\\
+个人劳动供给曲线：向后弯曲工资w变化产生两种相反效应（核心考点选择题）。\\
+替代效应：工资上升，闲暇机会成本提高，减少闲暇，增加劳动供给。\\
+收入效应：工资上升，收入提高，闲暇是正常品，增加闲暇，减少劳动供给。\\ 
+
+低工资区间：替代效应＞收入效应，工资↑，劳动供给↑，曲线向上倾斜。\\
+高工资区间：收入效应＞替代效应，工资↑，劳动供给↓，曲线向后弯曲。\\
+
+\subsubsection{生产要素市场的例题}
+某人每日可自由分配的总时间为16小时·每小时工资20元·非劳动收入为50元。设消费品价格为1、闲暇小时数为H、消费
+量为c，则预算约束为：
+\begin{enumerate}[label={\Alph*.},topsep=0pt,itemsep=0pt]
+  \item C+H=370
+  \item C+16H=250
+  \item C+20H=320
+  \item C+20H=370
+\end{enumerate}
+
+$$ C = w\cdot L + Y, \quad L = 16 -H$$
+$$ C = w\cdot(16-H) + Y = 20(16-H) + 30$$
+$$ \Rightarrow C + 20H = 370$$
+\textbf{答案：D}
 
 \section{备用}
-$$MRS_{1,2} = \left. -\frac{\Delta Q_2}{\Delta Q_1} \right|_{U\text{不变}}$$
-$\text{对于任意一条无差异曲线：}$
-$$U = (Q_1, Q_2) $$ 
-$$dU = \frac{\partial U}{\partial Q_1}dQ_1 + \frac{\partial U}{\partial Q_2}dQ_2$$
-$$ 0 = MU_1 dQ_1 + MU_2 dQ_2 $$
-$$ MRS = -\frac{dQ_2}{dQ_1} = -\frac{MU_1}{MU_2} $$
 
+\[
+  MRS_{1,2} = \left. -\frac{\Delta Q_2}{\Delta Q_1} \right|_{U\text{不变}}
+\]
+对于任意一条无差异曲线：
+\[
+  U = (Q_1, Q_2)
+\]
+\[
+  dU = \frac{\partial U}{\partial Q_1} dQ_1 + \frac{\partial U}{\partial Q_2} dQ_2
+\]
+\[
+  0 = MU_1 dQ_1 + MU_2 dQ_2
+\]
+\[
+  MRS = -\frac{dQ_2}{dQ_1} = -\frac{MU_1}{MU_2}
+\]
 
 \end{document}
