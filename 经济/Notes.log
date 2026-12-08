@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.9.24)  28 NOV 2026 19:37
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.9.24)  8 DEC 2026 18:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1737,76 +1737,90 @@ LaTeX Font Info:    Font shape `TU/texgyretermes(0)/m/n' will be
 [7] [8] [9] [10] [11] [12] [13]
 File: fig/三条产量曲线.png Graphic file (type bmp)
 <fig/三条产量曲线.png>
- [14] [15] [16] [17] [18] [19] [20]
+ [14] [15] [16] [17] [18] [19] [20] [21]
 File: fig/成本曲线.png Graphic file (type bmp)
 <fig/成本曲线.png>
- [21]
+
 [22] [23]
 File: fig/MC斜率大于0.png Graphic file (type bmp)
 <fig/MC斜率大于0.png>
  [24]
 File: fig/比较总盈亏.png Graphic file (type bmp)
 <fig/比较总盈亏.png>
- [25] [26] [27] [28] [29]
+ [25] [26] [27] [28]
+Underfull \hbox (badness 10000) in paragraph at lines 830--836
+
+ []
+
+[29]
 File: fig/垄断企业面临的需求曲线和收益曲线.png Graphic file (type bmp)
 <fig/垄断企业面临的需求曲线和收益曲线.png>
  [30] [31]
 File: fig/垄断企业的短期利润最大化.png Graphic file (type bmp)
 <fig/垄断企业的短期利润最大化.png>
- [32] [33] [34] [35] [36]
-[37] [38] [39]
+ [32] [33] [34] [35] [36] [37] [38] [39]
 Missing character: There is no ✅ in font [texgyretermes-regular.otf]/OT:script=
 latn;language=dflt;mapping=tex-text;!
 [40] [41]
-Underfull \hbox (badness 10000) in paragraph at lines 1117--1118
+Underfull \hbox (badness 10000) in paragraph at lines 1134--1135
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1118--1121
+Underfull \hbox (badness 10000) in paragraph at lines 1135--1138
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1121--1123
+Underfull \hbox (badness 10000) in paragraph at lines 1138--1140
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1123--1128
+Underfull \hbox (badness 10000) in paragraph at lines 1140--1145
 
  []
 
 [42]
-Underfull \hbox (badness 10000) in paragraph at lines 1129--1131
+Underfull \hbox (badness 10000) in paragraph at lines 1146--1148
 
  []
 
-[43] [44] (Notes.aux)
+[43]
+Underfull \hbox (badness 10000) in paragraph at lines 1179--1181
+
+ []
+
+[44]
+File: fig/垄断和低效率.jpg Graphic file (type bmp)
+<fig/垄断和低效率.jpg>
+ [45]
+Underfull \hbox (badness 10000) in paragraph at lines 1190--1195
+
+ []
+
+[46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58] [59] [60]
+[61] (Notes.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026/08/21>
  ***********
-
-
-Package rerunfilecheck Warning: File `Notes.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `Notes.out':
-(rerunfilecheck)             Before: 811991540DC9A23C52C6BF4954D9D473;4093
-(rerunfilecheck)             After:  A8B38C4C0C732B30E851A25061F76210;4363.
+Package rerunfilecheck Info: File `Notes.out' has not changed.
+(rerunfilecheck)             Checksum: 56ADD0B760088DD51DD33183668C213E;7600.
 Package logreq Info: Writing requests to 'Notes.run.xml'.
 \openout1 = `Notes.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 48748 strings out of 402987
- 1147858 string characters out of 5453906
+ 48788 strings out of 402987
+ 1149641 string characters out of 5453906
  2141766 words of memory out of 5000000
- 76777 multiletter control sequences out of 15000+600000
+ 76815 multiletter control sequences out of 15000+600000
  635474 words of font info for 102 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  103i,12n,127p,724b,803s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Notes.pdf (44 pages).
+Output written on Notes.pdf (61 pages).
+ck positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on Notes.pdf (61 pages).
